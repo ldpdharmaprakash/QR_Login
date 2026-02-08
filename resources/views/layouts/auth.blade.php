@@ -42,40 +42,6 @@
         </div>
     </div>
 
-    @section('scripts')
-    <script>
-        // QR Scanner functionality for login
-        function startQRScanner() {
-            const html5QrCode = new Html5Qrcode("qr-reader");
-            
-            html5QrCode.start(
-                { facingMode: "environment" },
-                {
-                    fps: 10,
-                    qrbox: { width: 250, height: 250 }
-                },
-                (decodedText, decodedResult) => {
-                    // Handle successful QR scan for login
-                    window.location.href = `/auth/qr/${decodedText}`;
-                },
-                (errorMessage) => {
-                    // Handle scan error silently
-                }
-            ).catch((err) => {
-                console.error(`Unable to start scanning: ${err}`);
-                document.getElementById('qr-reader').innerHTML = '<div class="text-red-500 text-center">Camera access denied or not available</div>';
-            });
-        }
-
-        function stopQRScanner() {
-            const html5QrCode = new Html5Qrcode("qr-reader");
-            html5QrCode.stop().then(() => {
-                console.log("Scanner stopped.");
-            }).catch((err) => {
-                console.error(`Unable to stop scanning: ${err}`);
-            });
-        }
-    </script>
-    @endsection
+    @stack('scripts')
 </body>
 </html>
